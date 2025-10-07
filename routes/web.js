@@ -8,10 +8,13 @@ import swaggerGenerate from '../Core/SwaggerCore/swaggerGenerate.js';
 import UserViewController from '../app/Http/Controllers/User/UserViewController.js';
 import JwtVerifyViewMiddleware from '../app/Http/Middlewares/JwtVerifyViewMiddleware.js';
 import SSRController from '../app/Http/Controllers/SSRController.js';
+import TestController from '../app/Http/Controllers/TestController.js';
 
 export default (function () {
 
     const router = Router();
+
+    router.get('/test', TestController);
 
     router.get('/users', JwtVerifyViewMiddleware, UserViewController);
 
